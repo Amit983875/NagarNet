@@ -1,0 +1,67 @@
+:root {
+    --primary-color: #0d47a1;
+    --secondary-color: #1976d2;
+    --accent-color: #ff9800;
+    --bg-color: #f4f6f8;
+    --text-main: #333;
+    --success: #2e7d32;
+    --danger: #c62828;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+
+header { background-color: var(--primary-color); color: white; padding: 1.5rem 0 0; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.header-container h1 { margin-bottom: 0.5rem; letter-spacing: 1px; }
+.header-container p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 1.5rem; }
+
+nav { display: flex; justify-content: center; background-color: var(--secondary-color); }
+nav button { flex: 1; max-width: 250px; background: none; border: none; color: white; padding: 1rem; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+nav button:hover { background-color: rgba(255,255,255,0.1); }
+nav button.active { border-bottom: 3px solid var(--accent-color); font-weight: bold; background-color: rgba(255,255,255,0.15); }
+
+main { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+
+section { display: none; }
+section.active-section { display: block; animation: fadeIn 0.4s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto; }
+.card h2 { margin-bottom: 1.5rem; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
+
+.form-group { margin-bottom: 1.5rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #555; }
+input[type="text"], select, input[type="file"] { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+
+.gps-control { display: flex; gap: 10px; margin-bottom: 10px; }
+.gps-control input { flex: 1; background-color: #e9ecef; }
+
+.primary-btn, .secondary-btn { border: none; border-radius: 4px; padding: 0.8rem 1.5rem; font-size: 1rem; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.primary-btn { background-color: var(--accent-color); color: white; width: 100%; margin-top: 1rem; }
+.primary-btn:hover { background-color: #e68a00; }
+.secondary-btn { background-color: var(--secondary-color); color: white; }
+
+.dashboard-header { text-align: center; margin-bottom: 2rem; }
+.dashboard-header h2 { color: var(--primary-color); }
+
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.issue-card { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.08); border-left: 5px solid gray; }
+.issue-card.pending { border-left-color: var(--accent-color); }
+.issue-card.escalated { border-left-color: var(--danger); }
+.issue-card.resolved { border-left-color: var(--success); }
+
+.issue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.issue-type { font-weight: bold; font-size: 1.1rem; color: var(--primary-color); }
+.status-badge { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; color: white; }
+.status-badge.pending { background-color: var(--accent-color); }
+.status-badge.escalated { background-color: var(--danger); }
+.status-badge.resolved { background-color: var(--success); }
+
+.issue-details p { margin-bottom: 0.5rem; font-size: 0.9rem; color: #555; }
+.issue-details strong { color: #333; }
+
+@media(max-width: 768px) {
+    main { padding: 1rem; }
+    .gps-control { flex-direction: column; }
+}

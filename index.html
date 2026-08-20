@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NagarNet | Civic Resolution Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>NagarNet</h1>
+            <p>Pratapgarh & Bareilly Nagar Palika | Public Dashboard</p>
+        </div>
+        <nav>
+            <button id="btn-report" class="active">Report Issue</button>
+            <button id="btn-dashboard">Public Dashboard</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Reporting Form Section -->
+        <section id="report-section" class="active-section">
+            <div class="card">
+                <h2>Log a New Civic Issue</h2>
+                <form id="issue-form">
+                    <div class="form-group">
+                        <label for="issue-type">Issue Category</label>
+                        <select id="issue-type" required>
+                            <option value="Broken Road">Broken Road / Pothole</option>
+                            <option value="Open Drain">Open Drain / Waterlogging</option>
+                            <option value="Garbage Dump">Unattended Garbage Dump</option>
+                            <option value="Streetlight">Broken Streetlight</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group location-group">
+                        <label>Location Details</label>
+                        <div class="gps-control">
+                            <input type="text" id="gps-coords" placeholder="Lat, Lng will appear here" readonly required>
+                            <button type="button" id="get-location-btn" class="secondary-btn">Fetch GPS</button>
+                        </div>
+                        <input type="text" id="landmark" placeholder="Enter nearest landmark (e.g., Civil Lines, Bareilly)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo-upload">Upload Photo Evidence</label>
+                        <input type="file" id="photo-upload" accept="image/*" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Submit Issue</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Public Dashboard Section -->
+        <section id="dashboard-section">
+            <div class="dashboard-header">
+                <h2>Live Tracking Dashboard</h2>
+                <p>Issues unresolved past 48 hours automatically escalate to Higher Authorities.</p>
+            </div>
+            <div class="grid-container" id="issue-grid">
+                <!-- Javascript will populate cards here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
